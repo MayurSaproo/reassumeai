@@ -94,8 +94,14 @@ function App() {
     formData.append("education", education);
 
     try {
-      const response = await fetch("http://localhost:8000/analyze-resume", { method: "POST", body: formData });
-      const data = await response.json();
+// 1. Grab the URL from Vercel (or default to localhost if testing locally)
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+// 2. Use it in your fetch request!
+const response = await fetch(`${API_BASE_URL}/analyze-resume`, {
+  method: "POST",
+  body: formData,
+});      const data = await response.json();
       setResults(data);
     } catch (error) {
       alert("Could not connect to the backend engine.");
